@@ -106,10 +106,10 @@ int checkArgs(int argc, char * argv[], float *errorRate)
 	
     /* check command line arguments  */
 	
-    if (argc != 4)
+    if (argc != 8)
     {
-	printf("usage: %s error-rate server-host server-port \n", argv[0]);
-	exit(1);
+	printf("usage: %s from-file to-file window-size buffer-size error-rate remote-machine remote-port \n", argv[0]);
+	exit(-1);
     }
 
     *errorRate = atof(argv[1]);	

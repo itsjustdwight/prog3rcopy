@@ -19,6 +19,7 @@
 
 void processClient(int socketNum);
 int checkArgs(int argc, char *argv[], float *errorRate);
+void handleZombies(int sig);
 
 int main ( int argc, char *argv[]  )
 { 
@@ -78,4 +79,8 @@ int checkArgs(int argc, char *argv[], float *errorRate)
     return portNumber;
 }
 
-
+// SIGCHLD handler - clean up terminated processes
+void handleZombies(int sig) {
+    int stat = 0;
+    while (waitpid(-1, &stat, WNOHANG) > 0) {}
+}
